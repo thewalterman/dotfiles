@@ -1,0 +1,43 @@
+[env]
+EDITOR = "nvim"
+KUBE_EDITOR = "nvim"
+K9S_FEATURE_GATE_NODE_SHELL = "true"
+
+[tasks.full-upgrade]
+quiet = true
+description = "Update mise and all managed tools"
+run = "mise self-update -y && mise upgrade"
+
+[tools]
+age = "latest"
+ast-grep = "latest"
+bat = "latest"
+btop = "latest"
+chezmoi = "latest"
+eza = "latest"
+fd = "latest"
+flux2 = "latest"
+fzf = "latest"
+helm = "3"
+herdr = "latest"
+java = "temurin-17"
+jq = "latest"
+k3d = "latest"
+k9s = "latest"
+kubectl = "1.36"
+lazydocker = "latest"
+lazygit = "latest"
+mkcert = "latest"
+navi = "latest"
+neovim = "latest"
+node = "24"
+ripgrep = "latest"
+starship = "latest"
+tree-sitter = "latest"
+usage = "latest"
+yazi = "latest"
+yq = "latest"
+zoxide = "latest"
+
+[settings]
+experimental = true

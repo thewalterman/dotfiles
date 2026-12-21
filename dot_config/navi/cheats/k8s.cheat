@@ -1,0 +1,40 @@
+% kubectl, logs
+
+# tail logs for pod in namespace
+kubectl logs -f -n <namespace> <pod>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ pod: kubectl get pods -n <namespace> --no-headers -o custom-columns=":metadata.name"
+
+% kubectl, exec
+
+# shell into pod in namespace
+kubectl exec -it -n <namespace> <pod> -- sh
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ pod: kubectl get pods -n <namespace> --no-headers -o custom-columns=":metadata.name"
+
+% kubectl, describe
+
+# describe pod in namespace
+kubectl describe pod -n <namespace> <pod>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ pod: kubectl get pods -n <namespace> --no-headers -o custom-columns=":metadata.name"
+
+% kubectl, deployments
+
+# restart deployment rollout in namespace
+kubectl rollout restart deployment -n <namespace> <deployment>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ deployment: kubectl get deploy -n <namespace> --no-headers -o custom-columns=":metadata.name"
+
+% kubectl, secrets
+
+# decode a secret key in namespace
+kubectl get secret -n <namespace> <secret> -o jsonpath='{.data.<key>}' | base64 -d
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ secret: kubectl get secret -n <namespace> --no-headers -o custom-columns=":metadata.name"
+$ key: kubectl get secret -n <namespace> <secret> -o json | jq -r '.data | keys[]'

@@ -1,0 +1,24 @@
+cheats:
+  paths:
+    - ~/.config/navi/cheats
+    - ~/.local/share/navi/cheats
+
+style:
+  tag:
+    color: blue
+    width_percentage: 15
+    min_width: 12
+  comment:
+    color: white
+    width_percentage: 25
+    min_width: 20
+  snippet:
+    color: red
+
+finder:
+  command: fzf
+  overrides: --height 40%
+
+shell:
+  command: fish
+  finder_command: fish

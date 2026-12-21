@@ -1,0 +1,18 @@
+[user]
+  email = {{ if hasKey . "email" }}{{ .email | quote }}{{ else }}"walter.lomonaco@gmail.com"{{ end }}
+  name = {{ if hasKey . "name" }}{{ .name | quote }}{{ else }}"Walter Lomonaco"{{ end }}
+
+[credential]
+  username = {{ if hasKey . "username" }}{{ .username | quote }}{{ else }}"thewalterman"{{ end }}
+  helper =
+  helper = cache --timeout 14400
+  helper = store
+  helper = oauth
+{{- if hasKey . "signingkey" }}
+
+[user]
+  signingkey = {{ .signingkey }}
+
+[commit]
+  gpgsign = true
+{{- end }}
