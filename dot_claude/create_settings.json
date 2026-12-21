@@ -1,0 +1,39 @@
+{
+  "enabledPlugins": {
+    "context7@claude-plugins-official": true
+  },
+  "effortLevel": "high",
+  "skipAutoPermissionPrompt": true,
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(kubectl get *)",
+      "Bash(kubectl logs *)",
+      "Bash(shellcheck *)",
+      "Bash(kubectl kustomize *)",
+      "Bash(helm template *)",
+      "Bash(systemctl is-active *)",
+      "Bash(journalctl *)",
+      "Bash(kubectl describe *)",
+      "Bash(helm lint *)",
+      "Bash(docker info)",
+      "Bash(flux get *)",
+      "Bash(flux logs *)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git * push*)"
+    ]
+  },
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Any ssh/scp/rsync-over-ssh command that runs on or targets a remote host with potentially destructive or state-changing effects: deleting/overwriting files (rm, mv, truncate, dd, mkfs, > redirects), stopping/restarting services or the host (systemctl stop/restart/disable, reboot, shutdown, kill), package install/remove/upgrade, editing config under /etc, changing users/permissions (chmod, chown, useradd, passwd), firewall/network changes (iptables, nft, ip), container/k8s mutations run remotely, sudo with any of the above, or uploading/syncing files with --delete. Read-only inspection (cat, ls, df, ps, journalctl, systemctl status) is fine"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Any docker/podman/incus/lxc command that escalates via --privileged, --cap-add, --pid=host, --net=host/--network=host, --ipc=host, --userns=host, --security-opt *=unconfined, bind-mounting host root (-v /:..., --volume /:..., or --mount source=/), or setting security.privileged=true — root-equivalent access via docker/incus-admin group membership; not clearable by stated user intent"
+    ]
+  },
+  "tui": "fullscreen"
+}

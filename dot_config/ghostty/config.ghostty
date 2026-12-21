@@ -1,0 +1,36 @@
+font-family = FiraCode Nerd Font
+theme = Dark Pastel
+initial-command = ~/.local/bin/mise x -- herdr
+window-decoration = server
+background-image = ~/.config/wallpaper/matrix.jpg
+background-image-fit = cover
+background-image-opacity = 0.01
+copy-on-select = clipboard
+
+keybind = ctrl++=unbind
+keybind = ctrl+==unbind
+keybind = ctrl+-=unbind
+keybind = ctrl+enter=unbind
+keybind = ctrl+shift+{=move_tab:-1
+keybind = ctrl+shift+}=move_tab:1
+keybind = ctrl+shift+"=new_split:right
+keybind = ctrl+shift+_=new_split:down
+keybind = performable:ctrl+shift+arrow_left=goto_split:left
+keybind = performable:ctrl+shift+arrow_right=goto_split:right
+keybind = performable:ctrl+shift+arrow_up=goto_split:up
+keybind = performable:ctrl+shift+arrow_down=goto_split:down
+keybind = performable:ctrl+tab=next_tab
+keybind = performable:ctrl+shift+tab=previous_tab
+
+shell-integration-features = ssh-env,sudo,no-cursor
+
+scrollback-limit = 50000000
+
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+mouse-hide-while-typing = true
+unfocused-split-opacity = 0.6
+
+cursor-style = block
+cursor-style-blink = false

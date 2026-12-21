@@ -1,0 +1,35 @@
+% flux, reconcile
+
+# force reconcile a kustomization
+flux reconcile kustomization <kustomization> --with-source
+
+$ kustomization: flux get kustomizations --no-header | awk '{print $1}'
+
+% flux, reconcile
+
+# force reconcile a helmrelease in namespace
+flux reconcile helmrelease -n <namespace> <helmrelease> --with-source
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ helmrelease: flux get helmreleases -n <namespace> --no-header | awk '{print $1}'
+
+% flux, suspend
+
+# suspend a kustomization
+flux suspend kustomization <kustomization>
+
+$ kustomization: flux get kustomizations --no-header | awk '{print $1}'
+
+% flux, resume
+
+# resume a kustomization
+flux resume kustomization <kustomization>
+
+$ kustomization: flux get kustomizations --no-header | awk '{print $1}'
+
+% flux, logs
+
+# tail flux errors in namespace
+flux logs --level=error -n <namespace>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"

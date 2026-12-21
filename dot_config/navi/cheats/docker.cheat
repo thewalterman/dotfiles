@@ -1,0 +1,66 @@
+% docker, volumes
+
+# list volumes
+docker volume ls
+
+# remove a volume
+docker volume rm <volume_name>
+
+# remove all unused volumes
+docker volume prune
+
+$ volume_name: docker volume ls --- --headers 1 --column 2
+
+% docker, network
+
+# remove a network
+docker network rm <network_name>
+
+# remove all unused networks
+docker network prune
+
+$ network_name: docker network ls --- --headers 1 --column 2
+
+% docker, prune
+
+# remove all unused containers, networks, images and build cache
+docker system prune
+
+# remove all unused containers, networks, images (including unused, not just dangling) and build cache
+docker system prune -a
+
+% docker, inspect
+
+# inspect a container
+docker inspect <container_id>
+
+# show live resource usage stats for a container
+docker stats <container_id>
+
+$ container_id: docker ps --- --headers 1 --column 1
+
+% docker, registry
+
+# tag a local image for a registry
+docker tag <image_id> <repository>:<tag>
+
+# push an image to a registry
+docker push <repository>:<tag>
+
+$ image_id: docker images --- --headers 1 --column 3
+
+% docker, compose
+
+# list containers for the compose project in this directory
+docker compose ps
+
+# open a shell in a running compose service
+docker compose exec <service_name> sh
+
+# restart a compose service
+docker compose restart <service_name>
+
+# rebuild images for the compose project
+docker compose build
+
+$ service_name: docker compose config --services

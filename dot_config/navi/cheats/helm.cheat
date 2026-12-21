@@ -1,0 +1,55 @@
+% helm, releases
+
+# list releases in namespace
+helm list -n <namespace>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+
+% helm, values
+
+# show values for release in namespace
+helm get values -n <namespace> <release>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
+
+% helm, manifest
+
+# show rendered manifest for release in namespace
+helm get manifest -n <namespace> <release>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
+
+% helm, history
+
+# show revision history for release in namespace
+helm history -n <namespace> <release>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
+
+% helm, rollback
+
+# rollback release to a previous revision in namespace
+helm rollback -n <namespace> <release> <revision>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
+$ revision: helm history -n <namespace> <release> --max 10 -o json | jq -r '.[].revision'
+
+% helm, uninstall
+
+# uninstall a release in namespace
+helm uninstall -n <namespace> <release>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
+
+% helm, diff
+
+# diff local chart values against a deployed release
+helm diff upgrade -n <namespace> <release> <chart> -f <values-file>
+
+$ namespace: kubectl get ns --no-headers -o custom-columns=":metadata.name"
+$ release: helm list -n <namespace> --no-headers -o json | jq -r '.[].name'
